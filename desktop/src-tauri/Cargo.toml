@@ -1,0 +1,41 @@
+[package]
+name = "phone-scanner-desktop"
+version = "1.0.0-rc.2"
+description = "Phone Scanner Desktop — Wireless Barcode Receiver & Unicode Input Engine"
+authors = ["Phone Scanner Contributors"]
+license = "Apache-2.0"
+edition = "2021"
+
+[lib]
+name = "phone_scanner_desktop_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+futures = "0.3"
+uuid = { version = "1", features = ["v4"] }
+crc32fast = "1.4"
+rusqlite = { version = "0.32", features = ["bundled"] }
+btleplug = "0.11"
+thiserror = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61.3", features = [
+    "Devices_Bluetooth",
+    "Devices_Bluetooth_GenericAttributeProfile",
+    "Devices_Enumeration",
+    "Foundation",
+    "Foundation_Collections",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }

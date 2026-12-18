@@ -1,0 +1,35 @@
+{
+  "protocol": "SBP",
+  "version": "1.0",
+  "description": "Phone Scanner ScanBridge Protocol (SBP 1.0) 128-bit BLE GATT UUID definitions",
+  "service_uuid": "7e4a0001-8b2d-4c1f-9a3e-5f6c7d8e9a00",
+  "characteristics": {
+    "SCAN_DATA": {
+      "uuid": "7e4a0002-8b2d-4c1f-9a3e-5f6c7d8e9a00",
+      "properties": ["NOTIFY", "INDICATE"],
+      "direction": "Android Peripheral -> Windows Central",
+      "description": "Carries chunked SBP frames for SCAN, HELLO_ACK, PONG, and NACK messages."
+    },
+    "CONTROL": {
+      "uuid": "7e4a0003-8b2d-4c1f-9a3e-5f6c7d8e9a00",
+      "properties": ["WRITE", "WRITE_NO_RESPONSE"],
+      "direction": "Windows Central -> Android Peripheral",
+      "description": "Carries chunked SBP frames for HELLO, ACK, NACK, PING, and control commands."
+    },
+    "STATUS": {
+      "uuid": "7e4a0004-8b2d-4c1f-9a3e-5f6c7d8e9a00",
+      "properties": ["READ", "NOTIFY"],
+      "direction": "Android Peripheral -> Windows Central",
+      "description": "Carries UTF-8 JSON STATUS payload (battery, thermal, queue depth, session state)."
+    },
+    "DEVICE_INFO": {
+      "uuid": "7e4a0005-8b2d-4c1f-9a3e-5f6c7d8e9a00",
+      "properties": ["READ"],
+      "direction": "Android Peripheral -> Windows Central",
+      "description": "Carries UTF-8 JSON static device metadata (device_name, model, protocol_version, app_version)."
+    }
+  },
+  "descriptors": {
+    "CCCD": "00002902-0000-1000-8000-00805f9b34fb"
+  }
+}

@@ -1,0 +1,78 @@
+name: Windows Desktop CI
+
+on:
+  push:
+    paths:
+      - "desktop/**"
+      - "protocol/**"
+      - ".github/workflows/windows-ci.yml"
+  pull_request:
+    paths:
+      - "desktop/**"
+      - "protocol/**"
+      - ".github/workflows/windows-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  windows-build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+
+      - name: Install frontend dependencies (locked)
+        working-directory: desktop
+        run: npm ci
+
+      - name: Frontend dependency vulnerability check (non-blocking report)
+        working-directory: desktop
+        run: npm audit --audit-level=high || true
+
+      - name: TypeScript typecheck & production build
+        working-directory: desktop
+        run: |
+          npm run typecheck
+          npm run build
+
+      - name: Run Rust unit tests (locked)
+        working-directory: desktop/src-tauri
+        run: cargo test --locked
+
+      - name: Build Windows x64 NSIS installer (unsigned)
+        working-directory: desktop
+        run: npx tauri build --bundles nsis
+
+      - name: Generate SHA256 checksums
+        shell: pwsh
+        run: |
+          $exe = "desktop/src-tauri/target/release/phone-scanner-desktop.exe"
+          $nsis = (Get-ChildItem "desktop/src-tauri/target/release/bundle/nsis/*-setup.exe" | Select-Object -First 1).FullName
+          Get-FileHash -Algorithm SHA256 $exe, $nsis | ForEach-Object { "$($_.Hash)  $(Split-Path -Leaf $_.Path)" } | Out-File -Encoding utf8 windows-sha256sums.txt
+          Get-Content windows-sha256sums.txt
+
+      - name: Upload CI build artifacts (unsigned)
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-desktop-unsigned
+          path: |
+            desktop/src-tauri/target/release/phone-scanner-desktop.exe
+            desktop/src-tauri/target/release/bundle/nsis/*-setup.exe
+            windows-sha256sums.txt
+          retention-days: 14

@@ -1,0 +1,48 @@
+# Dependencies & build outputs
+node_modules/
+**/node_modules/
+target/
+**/target/
+.gradle/
+**/.gradle/
+build/
+**/build/
+dist/
+**/dist/
+
+# Android & IDE local files
+local.properties
+**/local.properties
+.idea/
+*.iml
+.vscode/
+
+# Signing keys & secrets (NEVER commit)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+signing.properties
+keystore.properties
+.env
+.env.*
+
+# Local databases, logs & captures
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+*.btsnoop
+*.cfa
+
+# Built release binaries (distribute via GitHub Releases, not Git)
+*.apk
+*.aab
+*.exe
+*.msi
+*.nsis
+*.zip

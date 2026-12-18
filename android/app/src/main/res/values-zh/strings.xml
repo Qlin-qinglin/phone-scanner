@@ -1,0 +1,142 @@
+<resources>
+    <string name="app_name">Phone Scanner</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_scan">扫码</string>
+    <string name="nav_history">历史</string>
+    <string name="nav_devices">设备</string>
+    <string name="nav_settings">设置</string>
+    <string name="nav_diagnostics">诊断</string>
+
+    <!-- Scan Screen -->
+    <string name="scan_ready">准备就绪，对准条码即可自动识别</string>
+    <string name="scan_camera_perm_title">需要相机权限</string>
+    <string name="scan_camera_perm_desc">Phone Scanner 需要调用相机在本地离线识别二维码与条形码，不会上传任何图像或数据。</string>
+    <string name="scan_grant_camera">授予相机权限</string>
+    <string name="scan_led_on">补光开</string>
+    <string name="scan_led_off">补光关</string>
+    <string name="scan_mode_fast">快速 720p</string>
+    <string name="scan_mode_enhanced">增强 1080p</string>
+    <string name="scan_route_prefix">路由：%1$s</string>
+    <string name="scan_device_none">未连接电脑（自动复制剪贴板）</string>
+    <string name="scan_device_gatt">BLE 数据端：%1$s</string>
+    <string name="scan_device_hid">蓝牙键盘：%1$s</string>
+    <string name="trigger_mode_hold">长按识别</string>
+    <string name="trigger_mode_tap">点按识别</string>
+    <string name="trigger_mode_continuous">连续识别</string>
+    <string name="trigger_btn_hold_idle">按住\n扫码</string>
+    <string name="trigger_btn_hold_active">识别中</string>
+    <string name="trigger_btn_hold_done">已扫\n松手</string>
+    <string name="trigger_btn_tap_idle">点按\n扫码</string>
+    <string name="trigger_btn_tap_armed">捕获中</string>
+    <string name="trigger_hint_hold">按住边缘按键期间输出条码</string>
+    <string name="trigger_hint_tap">点按边缘按键单次拍照式输出</string>
+    <string name="trigger_side_right">右侧边缘</string>
+    <string name="trigger_side_left">左侧边缘</string>
+
+    <!-- Output Modes & Statuses -->
+    <string name="mode_auto">自动模式</string>
+    <string name="mode_hid_only">仅蓝牙键盘 (HID)</string>
+    <string name="mode_data_only">仅桌面客户端 (BLE)</string>
+    <string name="mode_clipboard_only">仅手机剪贴板</string>
+    <string name="priority_gatt_first">BLE 数据优先</string>
+    <string name="priority_hid_first">蓝牙键盘优先</string>
+
+    <string name="status_decoded">已解码</string>
+    <string name="status_pending">待发送（无可用连接）</string>
+    <string name="status_sent_hid">已提交蓝牙键盘</string>
+    <string name="status_sent_data">已发送至 BLE</string>
+    <string name="status_acknowledged">电脑已确认落盘</string>
+    <string name="status_copied">已复制到剪贴板</string>
+    <string name="status_failed">输出失败</string>
+
+    <!-- Localized Error Explanations -->
+    <string name="err_no_transport">当前所选输出模式无可用的电脑连接。</string>
+    <string name="err_hid_not_connected">蓝牙 HID 键盘尚未连接到电脑。</string>
+    <string name="err_hid_unsupported">条码包含标准美式蓝牙键盘不支持的字符（如中文/Emoji），请改用 BLE 数据模式。</string>
+    <string name="err_gatt_not_ready">BLE GATT 尚未完成 SBP 协议握手。</string>
+    <string name="err_clipboard">写入系统剪贴板失败，请重试。</string>
+    <string name="err_db_write">保存扫描记录到本地数据库失败。</string>
+    <string name="err_unknown">输出异常：%1$s</string>
+
+    <!-- History Screen -->
+    <string name="history_search_hint">搜索条码内容或格式…</string>
+    <string name="history_empty">暂无扫描历史记录</string>
+    <string name="history_export_csv">导出 CSV</string>
+    <string name="history_clear_all">清空历史</string>
+    <string name="history_clear_confirm_title">确认清空全部历史记录？</string>
+    <string name="history_clear_confirm_msg">此操作将永久删除手机本地保存的所有扫描记录。</string>
+    <string name="history_copied_toast">已复制到剪贴板</string>
+    <string name="history_exported_toast">已导出 CSV：%1$s</string>
+    <string name="btn_copy">复制</string>
+    <string name="btn_delete">删除</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_confirm">确认</string>
+
+    <!-- Devices Screen -->
+    <string name="devices_bt_perm_btn">授予蓝牙权限</string>
+    <string name="devices_ble_title">BLE GATT 数据传输（SBP 1.0）</string>
+    <string name="devices_ble_start">开启 BLE 广播</string>
+    <string name="devices_ble_stop">停止 BLE 服务</string>
+    <string name="devices_ble_status">广播：%1$s | 握手：%2$s | MTU：%3$d</string>
+    <string name="devices_ble_counts">电脑：%1$s | 待发：%2$d | 已确认：%3$d</string>
+    <string name="devices_hid_title">标准蓝牙键盘（HID）</string>
+    <string name="devices_hid_register">注册 HID 设备</string>
+    <string name="devices_hid_unregister">注销 HID</string>
+    <string name="devices_hid_discoverable">允许被搜索 (120秒)</string>
+    <string name="devices_hid_disconnect">断开连接</string>
+    <string name="devices_hid_status">已注册：%1$s | 已连电脑：%2$s</string>
+    <string name="devices_hid_counts">已提交按键：%1$d | 失败：%2$d（提交成功≠电脑已录入）</string>
+    <string name="devices_hid_last_msg">HID 详情：%1$s</string>
+    <string name="devices_hid_plugged_note">系统 HID 虚拟线缆当前绑定在 %1$s。若切换其他电脑连接失败，请先在系统蓝牙中取消配对旧电脑后重试。</string>
+    <string name="devices_bonded_title">已配对蓝牙电脑（点击连接 HID）</string>
+    <string name="devices_bonded_empty">未发现已配对电脑，请先在系统蓝牙设置中配对。</string>
+    <string name="devices_ble_allowlist_title">已授权 BLE 数据接收电脑（白名单）</string>
+    <string name="devices_ble_authorize">授权</string>
+    <string name="devices_ble_revoke">取消授权</string>
+    <string name="yes_str">是</string>
+    <string name="no_str">否</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_section_routing">智能输出路由</string>
+    <string name="settings_output_mode">输出模式</string>
+    <string name="settings_priority">双连接优先级</string>
+    <string name="settings_auto_clip">无电脑连接时自动复制剪贴板</string>
+    <string name="settings_auto_enter">扫码后自动换行</string>
+    <string name="auto_enter_off">关闭</string>
+    <string name="auto_enter_smart">智能换行</string>
+    <string name="auto_enter_always">强制换行</string>
+    <string name="settings_auto_enter_desc">控制键盘输入完成后的回车行为，不修改原始扫描内容或手机剪贴板。</string>
+    <string name="settings_section_scan">扫码与去重</string>
+    <string name="settings_perf_mode">性能档位</string>
+    <string name="settings_trigger_mode">扫码触发方式</string>
+    <string name="settings_trigger_side">边缘触发键位置</string>
+    <string name="settings_dedup_window">重复扫码抑制窗口</string>
+    <string name="settings_dedup_off">关闭</string>
+    <string name="settings_formats">启用的条码格式</string>
+    <string name="settings_section_behavior">反馈与显示</string>
+    <string name="settings_torch_default">进入扫码默认开启补光灯</string>
+    <string name="settings_keep_screen_on">扫码时保持屏幕常亮</string>
+    <string name="settings_vibrate">输出成功时震动</string>
+    <string name="settings_sound">输出成功时提示音</string>
+    <string name="settings_section_appearance">语言与主题</string>
+    <string name="settings_language">界面语言</string>
+    <string name="settings_theme">外观主题</string>
+    <string name="lang_system">跟随系统</string>
+    <string name="lang_zh">简体中文</string>
+    <string name="lang_en">English</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_light">浅色</string>
+
+    <!-- Diagnostics Screen -->
+    <string name="diag_title">系统与性能诊断</string>
+    <string name="diag_refresh">刷新实时快照</string>
+    <string name="diag_export">导出诊断日志</string>
+    <string name="diag_ble_1000">执行 1000 条 BLE 回归压测</string>
+    <string name="diag_exported_toast">诊断日志已保存：%1$s</string>
+    <string name="diag_ble_started_toast">已入队 1000 条 SBP 1.0 回归消息</string>
+    <string name="diag_camera_metrics">分析帧率：%1$.1f FPS | 上帧耗时：%2$d ms\n解码耗时 (T0→T2)：P50 %3$d ms / P95 %4$d ms\n端到端 (T0→T4)：P50 %5$d ms / P95 %6$d ms</string>
+    <string name="diag_thermal_metrics">温控状态：%1$s | 电池温度：%2$.1f°C\n节流间隔：%3$d ms | 内存 PSS：%4$.1f MB</string>
+    <string name="diag_version_info">Phone Scanner %1$s (code %2$d) | 协议 SBP 1.0 | 本地优先·零遥测</string>
+</resources>

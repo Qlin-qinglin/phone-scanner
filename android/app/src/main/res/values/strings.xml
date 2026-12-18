@@ -1,0 +1,142 @@
+<resources>
+    <string name="app_name">Phone Scanner</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_scan">Scan</string>
+    <string name="nav_history">History</string>
+    <string name="nav_devices">Devices</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_diagnostics">Diagnostics</string>
+
+    <!-- Scan Screen -->
+    <string name="scan_ready">Ready to scan</string>
+    <string name="scan_camera_perm_title">Camera Permission Required</string>
+    <string name="scan_camera_perm_desc">Phone Scanner needs camera access to decode QR codes and barcodes locally on-device. No images are ever uploaded.</string>
+    <string name="scan_grant_camera">Grant Camera Permission</string>
+    <string name="scan_led_on">LED On</string>
+    <string name="scan_led_off">LED Off</string>
+    <string name="scan_mode_fast">Fast 720p</string>
+    <string name="scan_mode_enhanced">Enhanced 1080p</string>
+    <string name="scan_route_prefix">Route: %1$s</string>
+    <string name="scan_device_none">No desktop connected (Clipboard fallback)</string>
+    <string name="scan_device_gatt">BLE GATT: %1$s</string>
+    <string name="scan_device_hid">HID Keyboard: %1$s</string>
+    <string name="trigger_mode_hold">Hold to Scan</string>
+    <string name="trigger_mode_tap">Tap to Scan</string>
+    <string name="trigger_mode_continuous">Continuous</string>
+    <string name="trigger_btn_hold_idle">HOLD</string>
+    <string name="trigger_btn_hold_active">SCAN…</string>
+    <string name="trigger_btn_hold_done">DONE</string>
+    <string name="trigger_btn_tap_idle">SCAN</string>
+    <string name="trigger_btn_tap_armed">WAIT…</string>
+    <string name="trigger_hint_hold">Hold edge button to output</string>
+    <string name="trigger_hint_tap">Tap edge button to capture once</string>
+    <string name="trigger_side_right">Right Edge</string>
+    <string name="trigger_side_left">Left Edge</string>
+
+    <!-- Output Modes & Statuses -->
+    <string name="mode_auto">Auto</string>
+    <string name="mode_hid_only">HID Only</string>
+    <string name="mode_data_only">Data Only (BLE)</string>
+    <string name="mode_clipboard_only">Clipboard Only</string>
+    <string name="priority_gatt_first">BLE GATT First</string>
+    <string name="priority_hid_first">HID Keyboard First</string>
+
+    <string name="status_decoded">Decoded</string>
+    <string name="status_pending">Pending (No Host)</string>
+    <string name="status_sent_hid">HID Report Submitted</string>
+    <string name="status_sent_data">Sent via BLE</string>
+    <string name="status_acknowledged">Desktop ACKed</string>
+    <string name="status_copied">Copied to Clipboard</string>
+    <string name="status_failed">Failed</string>
+
+    <!-- Localized Error Explanations -->
+    <string name="err_no_transport">No active desktop connection for selected output mode.</string>
+    <string name="err_hid_not_connected">Bluetooth HID keyboard is not connected to a computer.</string>
+    <string name="err_hid_unsupported">Text contains characters unsupported by US HID keyboard (use BLE GATT for Unicode).</string>
+    <string name="err_gatt_not_ready">BLE GATT handshake (SBP HELLO) has not completed.</string>
+    <string name="err_clipboard">Failed to write to Android system clipboard.</string>
+    <string name="err_db_write">Failed to save scan record to local database.</string>
+    <string name="err_unknown">Output failed: %1$s</string>
+
+    <!-- History Screen -->
+    <string name="history_search_hint">Search text or barcode format…</string>
+    <string name="history_empty">No scan history yet</string>
+    <string name="history_export_csv">Export CSV</string>
+    <string name="history_clear_all">Clear All</string>
+    <string name="history_clear_confirm_title">Clear All Scan History?</string>
+    <string name="history_clear_confirm_msg">This will permanently remove all locally stored scan records.</string>
+    <string name="history_copied_toast">Copied to clipboard</string>
+    <string name="history_exported_toast">Exported CSV: %1$s</string>
+    <string name="btn_copy">Copy</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_confirm">Confirm</string>
+
+    <!-- Devices Screen -->
+    <string name="devices_bt_perm_btn">Grant Bluetooth Permissions</string>
+    <string name="devices_ble_title">BLE GATT Data Receiver (SBP 1.0)</string>
+    <string name="devices_ble_start">Start BLE Advertising</string>
+    <string name="devices_ble_stop">Stop BLE Server</string>
+    <string name="devices_ble_status">Advertising: %1$s | Handshake: %2$s | MTU: %3$d</string>
+    <string name="devices_ble_counts">Client: %1$s | Pending: %2$d | ACKed: %3$d</string>
+    <string name="devices_hid_title">Bluetooth HID Keyboard</string>
+    <string name="devices_hid_register">Register HID Device</string>
+    <string name="devices_hid_unregister">Unregister HID</string>
+    <string name="devices_hid_discoverable">Discoverable (120s)</string>
+    <string name="devices_hid_disconnect">Disconnect</string>
+    <string name="devices_hid_status">Registered: %1$s | Host: %2$s</string>
+    <string name="devices_hid_counts">Reports Submitted: %1$d | Failed: %2$d (API submit != host receipt)</string>
+    <string name="devices_hid_last_msg">HID Status: %1$s</string>
+    <string name="devices_hid_plugged_note">Virtual cable bound to %1$s. If switching to another PC fails, unpair the previous PC in Android Bluetooth settings first.</string>
+    <string name="devices_bonded_title">Paired Bluetooth Hosts (Tap to Connect HID)</string>
+    <string name="devices_bonded_empty">No paired Bluetooth computers found. Pair in Android Bluetooth settings first.</string>
+    <string name="devices_ble_allowlist_title">Authorized BLE Data Receivers (Allowlist)</string>
+    <string name="devices_ble_authorize">Authorize</string>
+    <string name="devices_ble_revoke">Revoke</string>
+    <string name="yes_str">Yes</string>
+    <string name="no_str">No</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_section_routing">Smart Output Routing</string>
+    <string name="settings_output_mode">Output Mode</string>
+    <string name="settings_priority">Dual-Link Priority</string>
+    <string name="settings_auto_clip">Auto-copy when no desktop connected</string>
+    <string name="settings_auto_enter">Auto Enter After Scan</string>
+    <string name="auto_enter_off">Off</string>
+    <string name="auto_enter_smart">Smart Enter</string>
+    <string name="auto_enter_always">Always Enter</string>
+    <string name="settings_auto_enter_desc">Controls Enter key behavior after keyboard output without modifying original scan data or the phone clipboard.</string>
+    <string name="settings_section_scan">Scanner &amp; Deduplication</string>
+    <string name="settings_perf_mode">Performance Profile</string>
+    <string name="settings_trigger_mode">Scan Trigger Mode</string>
+    <string name="settings_trigger_side">Edge Trigger Button Position</string>
+    <string name="settings_dedup_window">Duplicate Suppression Window</string>
+    <string name="settings_dedup_off">Off</string>
+    <string name="settings_formats">Enabled Barcode Formats</string>
+    <string name="settings_section_behavior">Feedback &amp; Display</string>
+    <string name="settings_torch_default">LED Torch On by Default</string>
+    <string name="settings_keep_screen_on">Keep Screen On While Scanning</string>
+    <string name="settings_vibrate">Vibrate on Output</string>
+    <string name="settings_sound">Sound Beep on Output</string>
+    <string name="settings_section_appearance">Language &amp; Theme</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Theme</string>
+    <string name="lang_system">Follow System</string>
+    <string name="lang_zh">简体中文</string>
+    <string name="lang_en">English</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+
+    <!-- Diagnostics Screen -->
+    <string name="diag_title">System &amp; Performance Diagnostics</string>
+    <string name="diag_refresh">Refresh Snapshot</string>
+    <string name="diag_export">Export Diagnostic Log</string>
+    <string name="diag_ble_1000">Run 1000-Msg BLE Regression</string>
+    <string name="diag_exported_toast">Saved diagnostics: %1$s</string>
+    <string name="diag_ble_started_toast">Enqueued 1000 SBP 1.0 messages</string>
+    <string name="diag_camera_metrics">Analysis FPS: %1$.1f | Last Frame: %2$d ms\nDecode (T0→T2): P50 %3$d ms / P95 %4$d ms\nEnd-to-End (T0→T4): P50 %5$d ms / P95 %6$d ms</string>
+    <string name="diag_thermal_metrics">Thermal Status: %1$s | Battery Temp: %2$.1f°C\nThrottle Interval: %3$d ms | Memory PSS: %4$.1f MB</string>
+    <string name="diag_version_info">Phone Scanner %1$s (code %2$d) | Protocol SBP 1.0 | Local-only, zero telemetry</string>
+</resources>

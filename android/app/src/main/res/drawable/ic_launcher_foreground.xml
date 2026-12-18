@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Four scanner reticle corners -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M28,28 h16 v5 h-11 v11 h-5 z M64,28 h16 v16 h-5 v-11 h-11 z M28,64 h5 v11 h11 v5 h-16 z M75,64 h5 v16 h-16 v-5 h11 z" />
+    <!-- Barcode bars -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M38,40 h4 v28 h-4 z M45,40 h2 v28 h-2 z M50,40 h5 v28 h-5 z M58,40 h3 v28 h-3 z M64,40 h6 v28 h-6 z" />
+    <!-- Active scan beam -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M32,52.5 h44 v3 h-44 z" />
+</vector>

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SBP 1.0 Message Envelope",
+  "type": "object",
+  "required": ["type", "protocol_version"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["HELLO", "HELLO_ACK", "SCAN", "ACK", "NACK", "PING", "PONG", "STATUS"]
+    },
+    "protocol_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "event_id": { "type": "string" },
+    "device_id": { "type": "string" },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "captured_at": { "type": "integer", "minimum": 0 },
+    "symbology": { "type": "string" },
+    "raw_text": { "type": "string" },
+    "raw_bytes": { "type": ["string", "null"] },
+    "append_enter": { "type": ["boolean", "null"] },
+    "persisted": { "type": "boolean" },
+    "duplicate": { "type": "boolean" },
+    "error_code": { "type": "string" },
+    "reason": { "type": "string" },
+    "nonce": { "type": "integer" },
+    "timestamp_ms": { "type": "integer" },
+    "fault_incident": {
+      "type": ["object", "null"],
+      "properties": {
+        "incident_id": { "type": "string" },
+        "device_id": { "type": "string" },
+        "session_id": { "type": "string" },
+        "fault_code": {
+          "type": "string",
+          "enum": [
+            "MIC_FAILURE",
+            "AUTHENTICATION_FAILURE",
+            "ENCRYPTION_FAILURE",
+            "REMOTE_DISCONNECT",
+            "CONNECTION_TIMEOUT",
+            "ADAPTER_UNAVAILABLE",
+            "SERVICE_DISCOVERY_FAILURE",
+            "GATT_ERROR",
+            "UNKNOWN_DISCONNECT",
+            "USER_DISCONNECT",
+            "PROTOCOL_REJECTED",
+            "AUTHORIZATION_DENIED"
+          ]
+        },
+        "fault_source": { "type": "string" },
+        "occurred_at": { "type": "integer" },
+        "platform_status": { "type": ["string", "null"] },
+        "hci_status": { "type": ["integer", "null"] },
+        "diagnostic_details": { "type": "string" },
+        "confirmation_level": {
+          "type": "string",
+          "enum": ["CONFIRMED", "OBSERVED", "INFERRED"]
+        },
+        "synced_to_peer": { "type": "boolean" }
+      }
+    },
+    "fault_ack_incident_id": { "type": ["string", "null"] }
+  }
+}
